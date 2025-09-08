@@ -56,8 +56,8 @@ export default function RootLayout({
                 <Logo className="w-7 h-7 text-primary" />
                 <h1 className="text-lg font-semibold font-headline">MediCall</h1>
               </div>
-              <SidebarTrigger asChild>
-                <Button variant="ghost" size="icon"><Menu /></Button>
+              <SidebarTrigger>
+                <Menu />
               </SidebarTrigger>
             </header>
             <main className="flex-1 p-4 md:p-6">

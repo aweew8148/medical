@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Pill, NotebookPen } from "lucide-react";
+import { Loader2, Pill, NotebookPen, Download } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -51,6 +51,38 @@ export default function GeneratePrescriptionForm() {
       setLoading(false);
     }
   }
+
+  const handleDownload = () => {
+    if (!result) return;
+
+    const prescriptionText = `
+E-Medical Prescription
+======================
+
+Patient Information:
+${form.getValues("patientInformation")}
+
+Symptoms:
+${form.getValues("symptoms")}
+
+----------------------
+
+Suggested Medications:
+${result.suggestedMedications}
+
+Additional Recommendations:
+${result.additionalRecommendations}
+`;
+    const blob = new Blob([prescriptionText.trim()], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "e-prescription.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <Card>
@@ -98,7 +130,15 @@ export default function GeneratePrescriptionForm() {
           </Form>
 
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold">Generated Result</h3>
+            <div className="flex justify-between items-center">
+              <h3 className="text-lg font-semibold">Generated Result</h3>
+              {result && (
+                <Button variant="outline" size="sm" onClick={handleDownload}>
+                  <Download className="mr-2 h-4 w-4" />
+                  Download
+                </Button>
+              )}
+            </div>
             {loading && (
               <div className="flex items-center justify-center h-full rounded-md border border-dashed py-12">
                 <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />

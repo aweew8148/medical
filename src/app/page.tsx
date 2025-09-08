@@ -1,3 +1,6 @@
+
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar, Stethoscope, Video, Siren, HeartPulse, Pill, Activity } from "lucide-react";
@@ -5,8 +8,15 @@ import Link from "next/link";
 import Image from "next/image";
 import HealthTipGenerator from "@/components/health-tip-generator";
 import VitalsChart from "@/components/vitals-chart";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [date, setDate] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setDate(new Date());
+  }, []);
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
@@ -16,7 +26,7 @@ export default function Home() {
         </div>
         <Button>
           <Calendar className="mr-2" />
-          Today: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
+          {date ? `Today: ${date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}` : 'Loading...'}
         </Button>
       </div>
 

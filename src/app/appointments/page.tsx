@@ -5,14 +5,10 @@ export default function AppointmentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Appointments</h1>
-        <p className="text-muted-foreground">Schedule and manage your appointments with our specialists.</p>
+        <h1 className="text-3xl font-bold font-headline">Schedule Appointment</h1>
+        <p className="text-muted-foreground">Book a new appointment with one of our specialists in just a few clicks.</p>
       </div>
-      <Card>
-        <CardContent className="p-4 md:p-6">
-          <AppointmentScheduler />
-        </CardContent>
-      </Card>
+      <AppointmentScheduler />
     </div>
   )
 }
